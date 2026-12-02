@@ -8,9 +8,9 @@
         "server": "module/server"
     },
     "compatibility": {
-        "coreVersion": ">=0.22.3",
+        "coreVersion": ">=0.24.0",
         "apiContracts": {
-            "module-api": ">=1.7.0 <2.0.0",
+            "module-api": ">=1.8.0 <2.0.0",
             "ui-extension-api": ">=3.6.0 <4.0.0",
             "roll-engine-api": ">=1.0.0 <2.0.0"
         }
@@ -177,83 +177,214 @@
             {
                 "id": "shadowdark.ancestries",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.backgrounds",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.class-abilities",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.classes",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.conditions",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.gear",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.languages",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.magic-items",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.monsters",
                 "type": "Actor",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark-community-content.monsters",
                 "type": "Actor",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "module",
+                    "id": "shadowdark-community-content"
+                },
+                "availability": "supplemental"
             },
             {
                 "id": "shadowdark.patrons-and-deities",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.properties",
                 "type": "Item",
-                "hydrate": false
+                "hydrate": false,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.spell-effects",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.spells",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.talents",
                 "type": "Item",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
             },
             {
                 "id": "shadowdark.rollable-tables",
                 "type": "RollTable",
-                "hydrate": true
+                "hydrate": true,
+                "provider": {
+                    "kind": "system",
+                    "id": "shadowdark"
+                },
+                "availability": "essential"
+            }
+        ],
+        "categories": [
+            {
+                "id": "community-monsters",
+                "label": "Community monsters",
+                "type": "Actor",
+                "mode": "alternative",
+                "packs": [
+                    "shadowdark-community-content.monsters"
+                ],
+                "defaults": [
+                    "shadowdark-community-content.monsters"
+                ],
+                "schema": {
+                    "requiredFields": [
+                        {
+                            "path": "name",
+                            "type": "string"
+                        },
+                        {
+                            "path": "type",
+                            "type": "string"
+                        },
+                        {
+                            "path": "system",
+                            "type": "object"
+                        }
+                    ]
+                }
             }
         ]
+    },
+    "kind": "system",
+    "foundry": {
+        "systems": [
+            {
+                "id": "shadowdark",
+                "minimumVersion": "4.0.0"
+            }
+        ],
+        "modules": {
+            "optional": [
+                {
+                    "id": "shadowdark-community-content",
+                    "purpose": "Additional bestiary monsters"
+                },
+                {
+                    "id": "shadowdark-community-tokens",
+                    "purpose": "Optional monster portraits and tokens"
+                }
+            ]
+        }
     }
 }

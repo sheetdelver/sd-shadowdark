@@ -4,6 +4,10 @@ Historical entries are reconstructed from [published releases](https://github.co
 
 ## Unreleased
 
+- Adopt native system prerequisites
+- Core 0.22.3 → 0.24.0; module API 1.7.0 → 1.8.0
+- Select optional community monsters
+
 ## 1.0.3
 
 - Remove native version ceilings

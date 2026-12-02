@@ -1,0 +1,56 @@
+# ADR-0016: System contract adoption
+
+**Status:** Implemented — local verification complete; coordinated publication and operator review pending
+**Date:** 2026-12-02
+
+## Decision
+
+Adopt Core ADR-0081 through public SDK contracts, retaining this system's rules,
+source identities, UI and lifecycle ownership. The manifest declares kind system,
+explicit native prerequisites and provider-linked packs where consumed. Native
+minimum versions have no artificial upper ceiling; admission is not parity proof.
+
+The native system remains Shadowdark >=4.0.0. Existing system packs are essential;
+community monsters are supplemental, selected by default to preserve existing behavior,
+and can be deselected in Admin. Missing or disabled community content never blocks
+base support. Native permissions and the module's source filters still apply.
+Community tokens remain optional artwork only; no token pack is invented.
+The community category checks Actor name/type/system structure without claiming
+native 4.1 mechanics parity. No native status interpretation is added here.
+The parked ADR-0015 mechanics proposal is untouched and remains unimplemented.
+
+## Compatibility and publication
+
+Core minimum **0.22.3 → 0.24.0**; module API minimum **1.7.0 → 1.8.0**;
+UI API minimum **3.6.0 → 3.6.0**; roll API remains 1.0.0.
+Core's SDK baseline changes 3.8→3.9; this module does not own an SDK version.
+The application/system release version is unchanged. The Core floor and CI pins
+are a coordinated release prerequisite, not a claim that 0.24.0 is published.
+Publish Core 0.24.0 before these adopting system releases. Until then, CI's0.24.0
+tag is intentionally unavailable; local candidate checks must distinguish an
+isolated future-version fixture from the real Core 0.23.0 package metadata.
+Older hosts must reject the new required module contract, not ignore prerequisites.
+Publication, pushes, tags and stable release numbers require separate approval.
+
+## Verification
+
+All maintained Core module checks pass against an isolated candidate workspace
+whose package metadata is 0.24.0, using this branch's actual SDK and tooling.
+This includes manifest, import boundaries, typing, styling and entry bundling.
+Actual archives also build successfully from isolated source copies, including
+Shadowdark migration compilation. These are local candidate artifacts with
+unchanged release versions, not publishable replacement releases.
+Compatibility checks accept that candidate and reject the real 0.23.0 host as
+intended. The actual Core package metadata and user configuration are unchanged.
+
+Affected presentation, system-index (16 groups), community-artwork (8 groups)
+and migration-hook (21 tests) checks pass. Native mechanics and migration content
+are unchanged. The separate adoption worktree preserves the original checkout's
+uncommitted ADR-0015 planning. No new sheet screenshots are needed.
+
+Updated manifest, compatibility assertions, CI/release pins, AGENTS, README,
+architecture, changelog and owning audit index where present. CLAUDE delegates
+to AGENTS. Local Markdown links and whitespace checks pass. Core public SDK/API,
+UI, manifest and authoring guides already describe these contracts; this adoption
+does not introduce further host exports. No remote CI, installed archive or live
+Admin acceptance is claimed. Publication remains a separate authorized step.

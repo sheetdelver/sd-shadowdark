@@ -35,3 +35,5 @@ queue; their selection requires a new task. Historical pending paragraphs do not
 reopen completed work or establish a new Core migration defect.
 
 Current compatibility correction: [ADR-0014](../adr/0014-native-version-compatibility.md). Offline checks and operator acceptance remain distinct.
+
+System contract adoption is tracked separately in [ADR-0016](../adr/0016-system-contract-adoption.md). Existing rules audits and deferrals retain their scope.

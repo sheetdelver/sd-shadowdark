@@ -1446,3 +1446,13 @@ an asterisk and link their inline error through aria-describedby (ADR-0013).
 Current native minimum: **4.0.0**, with no upper admission bound. See
 [ADR-0014](adr/0014-native-version-compatibility.md). Shadowdark retains the published 4.0.6 definitions unchanged. A 4.1.2 milestone admits >=4.0.0 and adds required forward checks for >4.0.6 with new step IDs. Both effect-key checks and pack checks remain mandatory. The light-display setting retains its 4.0.6 minimum.
 Dated native verification does not claim parity with every future release.
+
+## Current system contract adoption
+
+[ADR-0016](adr/0016-system-contract-adoption.md) supersedes older compatibility/identity guidance:
+Core >=0.24.0, module API >=1.8.0, UI API >=3.6.0, roll API >=1.0.0.
+These are coordinated unreleased requirements; the module release version is unchanged.
+Native matching comes from info.json foundry.systems, not a directory or alias guess.
+Core owns provider availability, optional selections, exclusions and refresh.
+Existing caller reads and context invalidation consume that scope; no new cache,
+transport, settings owner or browser runtime is introduced.
