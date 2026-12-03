@@ -65,7 +65,7 @@ try{for(const width of [390,1000,1440]){
      return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><path fill="purple" d="M32 4 60 32 32 60 4 32Z"/></svg>'});
    }
    return r.abort();
- });await page.exposeFunction('request',async(url,body)=>{if(url.endsWith('/index'))return{status:200,body:{}};const r=await handlers[url.split('?')[0].split('/').at(-1)]({runtime,method:body?'POST':'GET',url,headers:{},userSession:{userId:'gm',isGM:true},getAccessContext:()=>({userId:'gm',isGM:true}),json:async()=>body});return{status:r.status??200,body:await r.json()};});
+ });await page.exposeFunction('request',async(url,body)=>{if(url.endsWith('/index'))return{status:200,body:{}};const r=await handlers[url.split('?')[0].split('/').at(-1)]({runtime,method:body?'POST':'GET',url,headers:{},userSession:{userId:'gm',role:4,isGM:true},getAccessContext:()=>({userId:'gm',role:4,isGM:true}),json:async()=>body});return{status:r.status??200,body:await r.json()};});
  await page.setContent('<base href="https://shadowdark.test/"><div class="sdk-module--shadowdark" id="root"></div>');await page.addStyleTag({content:host});await page.addStyleTag({content:css});await page.addStyleTag({path:process.env.SHADOWDARK_TREASURE_PRESENTATION||path.join(root,'assets/presentation.css')});await page.addScriptTag({content:bundle.outputFiles[0].text});
  await page.getByRole('button',{name:'Roll table',exact:true}).click();await page.getByText('Treasure 0–3 · Rolled 5',{exact:true}).waitFor();
  await page.getByRole('button',{name:'Use Bag of Holding',exact:true}).click();
@@ -103,7 +103,7 @@ try{for(const width of [390,1000,1440]){
  const editorBorder=await page.locator('.sd-rich-text-editor').evaluate(el=>({width:getComputedStyle(el).borderLeftWidth,style:getComputedStyle(el).borderBottomStyle}));
  assert.deepEqual(editorBorder,{width:'2px',style:'solid'});
  await page.screenshot({path:path.join(out,'editor-'+width+'.png'),fullPage:true});
- await page.locator('.sd-rich-text-editor').getByRole('button',{name:'Close',exact:true}).click();
+ await page.locator('.sd-rich-text-editor').getByRole('button',{name:'Cancel',exact:true}).click();
  await page.screenshot({path:path.join(out,'manual-'+width+'.png'),fullPage:true});
  // Retired reviews do not lose manual text or silently retain write permission.
  await page.evaluate(()=>window.refreshContext());await page.getByRole('button',{name:'Review item',exact:true}).waitFor();assert.equal(await page.getByLabel('Name *',{exact:true}).inputValue(),'Keepsake');assert.equal(await page.getByRole('button',{name:'Save and assign',exact:true}).count(),0);

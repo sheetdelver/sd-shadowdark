@@ -104,3 +104,12 @@ checkpoint. The fixture now asserts the response object shapes before accessing
 review/state fields, retaining its authorization and write-count assertions. The
 exact explicit typing command and treasure regression pass locally. Product code
 and permissions are unchanged; remote CI must pass before merge.
+
+### PR20 browser fixture correction
+
+The mounted treasure workflow still supplied only `isGM`, unlike the verified
+native-role request contract. CI correctly denied that incomplete fixture. Both
+its session and access context now include native GM role 4; product authorization
+remains unchanged. The same harness now uses Core0.24’s editor Cancel action
+instead of the removed Close action. The isolated mounted workflow passes at 390, 1000 and 1440 pixels against
+published Core0.24; remote CI remains the merge gate.
