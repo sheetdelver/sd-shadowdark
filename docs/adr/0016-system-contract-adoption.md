@@ -54,3 +54,30 @@ to AGENTS. Local Markdown links and whitespace checks pass. Core public SDK/API,
 UI, manifest and authoring guides already describe these contracts; this adoption
 does not introduce further host exports. No remote CI, installed archive or live
 Admin acceptance is claimed. Publication remains a separate authorized step.
+
+
+## Operator review corrections — December 3
+
+Treasure & Items was visible to Assistant GMs but rejected them because its
+server guard used Core’s deliberately strict `isGM` projection. The tool now
+admits verified native roles 3 and 4. Lower/missing roles remain denied even
+with a contradictory GM flag. Caller-bound pack reads, recipient ownership,
+write authority and per-user operation receipts remain unchanged. This does
+not relax the full-GM service-account requirement or change SDK semantics.
+
+Community Content uses a different default monster image. The exact community
+placeholder now qualifies for optional artwork only with an origin in its own
+monster pack. The installed Community Tokens 1.3 mapping contains 244 core and
+250 community monster IDs. No name matching, arbitrary default substitution,
+new transport or document mutation is introduced.
+
+Both defects were reproduced by maintained source tests before correction.
+Treasure tests cover Assistant catalog/preview/delivery and rejection of lower
+roles; the artwork suite covers list/card projection, custom-image retention,
+pack restrictions and existing context/access retirement. Native core-artwork
+resolution and Aboleth’s module card were independently confirmed by the user;
+the user then confirmed core portraits after Refresh sources and supplied a
+rendered community-monster screenshot with artwork. The cause of the original
+core-list fallback was not established; it is not attributed to the distinct
+community placeholder defect. Temporary local tracing was removed. Public architecture and changelog updated; no
+contract, compatibility-floor or version change.

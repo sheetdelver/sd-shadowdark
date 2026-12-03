@@ -39,7 +39,7 @@ const runtime:any={world,compendium,access:{canReadPack:()=>allowed,packs:()=>[]
  const doc={...structuredClone(payload),_id:`world-${++libraryWrites}`};library.push(doc);if(hideAfterSave)hidden=true;if(libraryLost)throw Error('Lost world save acknowledgement');return doc;},fetchByUuid:async(uuid:string)=>structuredClone(byUuid.get(uuid)??null),list:async(type:string)=>({rows:structuredClone(type==='Folder'?folders:type==='Item'?library:[actor]),total:1}),
  items:{create:async(_parent:any,payload:any)=>{writes++;const item={...structuredClone(payload),_id:`item-${writes}`};actor.items.push(item);if(lost)throw Error('Lost acknowledgement');return item;}}}};
 await adapter.initialize({...runtime,logger:console} as any);
-const req=(body:any={},gm=true,method='POST'):any=>({method,url:'http://offline/',headers:{},userSession:{userId:'gm',isGM:gm},getAccessContext:()=>({userId:'gm',isGM:gm}),runtime,json:async()=>body});
+const req=(body:any={},gm=true,method='POST'):any=>({method,url:'http://offline/',headers:{},userSession:{userId:'gm',role:gm?4:1,isGM:gm},getAccessContext:()=>({userId:'gm',role:gm?4:1,isGM:gm}),runtime,json:async()=>body});
 const call=async(fn:any,body:any={},gm=true,method='POST')=>{const r=await fn(req(body,gm,method));return{status:r.status??200,...await r.json()};};
 const spell=rows.find(d=>d.type==='Spell')!;
 const template=rows.find(d=>d.type==='Weapon' && d.effects?.length && d.system?.identification?.identified!==false)!;
@@ -61,6 +61,15 @@ assert.ok(treasureErrors({...draft,quantity:'0'}).quantity);
 assert.ok(treasureErrors({...draft,gp:'1.5'}).gp);
 assert.equal((await call(handleTreasureCatalog,{},false,'GET')).status,403);
 assert.equal((await call(handleTreasureDeliver,{},false)).status,403);
+// The host's strict isGM flag excludes Assistant; tool access uses its verified role.
+const assistantReq=(body:any={},method='POST')=>({...req(body,false,method),
+ userSession:{userId:'assistant',role:3,isGM:false},getAccessContext:()=>({userId:'assistant',role:3,isGM:false})});
+const assistantCatalog=await handleTreasureCatalog(assistantReq({},'GET'));
+assert.equal(assistantCatalog.status,200,'Assistant can open Treasure & Items');
+for(const role of [undefined,0,1,2]) {
+ const request={...req({},true,'GET'),userSession:{userId:'player',role,isGM:true},getAccessContext:()=>({userId:'player',role,isGM:true})};
+ assert.equal((await handleTreasureCatalog(request as any)).status,403,'GM flag alone cannot elevate a lower or missing role');
+}
 const catalog=await call(handleTreasureCatalog,{},true,'GET');assert.ok(catalog.items.length>0);assert.ok(catalog.spells.some((s:any)=>s.uuid===spell.uuid));
 assert.equal(catalog.namingAvailable,true);
 const beforeName=structuredClone(actor), beforeNameStore=store.size;
@@ -85,6 +94,12 @@ const manual={...emptyTreasureDraft(),name:'Externally rolled gem',description:'
 const prep=await call(handleTreasurePrepare,{draft:manual,actorId:'recipient'});assert.ok(prep.plan.review,JSON.stringify(prep));assert.equal(writes,0);
 const body={draft:manual,actorId:'recipient',review:prep.plan.review,requestId:'delivery-test-0001'};
 assert.equal((await call(handleTreasureDeliver,{...body,review:'outdated-review'})).reviewChanged,true);assert.equal(writes,0);
+const assistantPreview=await (await handleTreasurePrepare(assistantReq({draft:{...manual,drawId:''},actorId:'recipient'}))).json();
+assert.ok(assistantPreview.plan.review,'Assistant can preview with caller-owned recipient');
+const assistantDelivery=await (await handleTreasureDeliver(assistantReq({...body,draft:{...manual,drawId:''},review:assistantPreview.plan.review}))).json();
+assert.equal(assistantDelivery.operation.state,'complete');assert.equal(writes,1);
+// Reset the isolated fixture so the existing full-GM workflow remains independent.
+actor.items=[];writes=0;library.length=0;libraryWrites=0;
 const done=await call(handleTreasureDeliver,body);assert.equal(done.operation.state,'complete');assert.equal(writes,1);
 await call(handleTreasureDeliver,body);assert.equal(writes,1);
 assert.equal(JSON.stringify(actor.items).includes('Private source reference'),false);assert.deepEqual(actor.system,{coins:{gp:5},level:{value:2,xp:3}});

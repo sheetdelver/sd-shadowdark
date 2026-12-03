@@ -867,7 +867,9 @@ only from the confirmed full-operation response. See [recovery](advancement-reco
 ### Optional native monster artwork
 
 `logic/community-artwork.ts` recognizes exact native NPC placeholder paths and
-canonical Actor origins. `server/community-artwork.ts` calls optional public
+canonical Actor origins, including the community-content default image only for
+`shadowdark-community-content.monsters`. Custom portraits are preserved.
+`server/community-artwork.ts` calls optional public
 `runtime.artwork.resolve`; it never fetches native manifests or maintains an art
 cache. The bestiary reads through the caller runtime and rechecks scope/access
 around optional resolution. Source/prepared Actor values are unchanged. Responses
@@ -1259,7 +1261,12 @@ source/result metadata, dependent-detail validation, description assembly and
 integer quantity totals. Value suggestions are editable module content, not native
 price rules. Native templates still supply their own prices, art and effects.
 
-`treasure/original-draw` is GM-only and accepts a known table/version. It uses the
+Treasure & Items admits native Gamemaster and Assistant roles from the verified
+request access context. The strict SDK `isGM` flag remains full-GM-only; the tool
+does not change that contract or Core’s service-account requirement. Source pack
+visibility, recipient ownership and caller-bound native writes remain enforced.
+
+`treasure/original-draw` accepts those same roles and a known table/version. It uses the
 public SDK roll service with chat disabled, checks the current context after the
 await, and resolves the module-owned row. It does not use Registry or pretend to
 be a compendium. Original metadata records selection/roll origin and edited text;
