@@ -181,9 +181,9 @@ clear floating tools at active layer160 and lower to90 while suspended beneath
 the shared SDK roller/confirmation. Phone footer actions remain reachable while
 the host retains its shared dialog focus/lifecycle.
 
-`info.json` is the compatibility authority. Its Core floor is **>=0.22.3**;
-the CI checkout, reusable release workflow and `core_ref` select **v0.22.3**.
-Required contracts are module API `>=1.7.0 <2.0.0`, UI API
+`info.json` is the compatibility authority. Its Core floor is **>=0.24.0**;
+the CI checkout, reusable release workflow and `core_ref` select **v0.24.0**.
+Required contracts are module API `>=1.8.0 <2.0.0`, UI API
 `>=3.6.0 <4.0.0` and roll-engine API `>=1.0.0 <2.0.0`.
 The host's aggregate SDK version is informational and has no manifest field.
 `info.json` owns the module release version; SDK/API versions do not change
@@ -659,7 +659,7 @@ is outside the supported baseline.
 
 `info.json` declares the module version, API compatibility and world settings.
 CI checkout, the reusable release workflow and its `core_ref` all use the
-Core `v0.22.3` toolchain. CI also runs on `migration.json` and
+Core `v0.24.0` toolchain. CI also runs on `migration.json` and
 `migrations/**` changes. Release assets include the package archive, checksum,
 catalog manifest and release history. A module release tag identifies the
 matching manifest version. With the root `migration.json`, packaging compiles
@@ -1458,7 +1458,7 @@ Dated native verification does not claim parity with every future release.
 
 [ADR-0016](adr/0016-system-contract-adoption.md) supersedes older compatibility/identity guidance:
 Core >=0.24.0, module API >=1.8.0, UI API >=3.6.0, roll API >=1.0.0.
-These are coordinated unreleased requirements; the module release version is unchanged.
+Core 0.24.0 is published; the module adoption remains unreleased and its version is unchanged.
 Native matching comes from info.json foundry.systems, not a directory or alias guess.
 Core owns provider availability, optional selections, exclusions and refresh.
 Existing caller reads and context invalidation consume that scope; no new cache,
