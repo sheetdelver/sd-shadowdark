@@ -7,8 +7,11 @@ const defaultPortraits = new Set([DEFAULT_MONSTER_PORTRAIT, 'systems/shadowdark/
 
 /** Only the native default portrait is replaceable; names are never identities. */
 export function monsterPortraitRef(doc: any, ref: DocumentRef | null): DocumentRef | null {
-    if (doc?.type !== 'NPC' || typeof doc.img !== 'string'
-        || !defaultPortraits.has(doc.img.replace(/^\//, ''))) return null;
+    if (doc?.type !== 'NPC' || typeof doc.img !== 'string') return null;
     const origin = ref?.kind === 'compendium' ? ref : sourceRef(doc);
-    return origin?.kind === 'compendium' && origin.documentType === 'Actor' ? origin : null;
+    if (origin?.kind !== 'compendium' || origin.documentType !== 'Actor') return null;
+    const image = doc.img.replace(/^\//, '');
+    const communityDefault = origin.pack === 'shadowdark-community-content.monsters'
+        && image === 'modules/shadowdark-community-content/assets/tokens/default_monster.webp';
+    return defaultPortraits.has(image) || communityDefault ? origin : null;
 }

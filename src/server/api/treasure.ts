@@ -17,7 +17,13 @@ const hash = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).dige
 // Native magic-item naming macro's three tables, in its original order.
 export const ITEM_NAME_TABLES = ['8piSI566ZPW7kA87', 'OQWo5AQe0XOcVWjD', 'yC1cHYZvhs05Rm1N']
     .map(id => `Compendium.shadowdark.rollable-tables.RollTable.${id}`);
-function gm(req: ModuleServerRequest) { if (!callerOf(req).isGM) throw new SdkError('permission_denied', 'Treasure & Items requires a Gamemaster.'); }
+function gm(req: ModuleServerRequest) {
+    // The host's isGM flag is deliberately full-GM-only. This tool also admits
+    // native Assistant role 3; every read/write still uses caller-bound SDK access.
+    const role = req.getAccessContext?.().role ?? req.userSession?.role;
+    if (role !== 3 && role !== 4)
+        throw new SdkError('permission_denied', 'Treasure & Items requires a Gamemaster or Assistant GM.');
+}
 function scope(req: ModuleServerRequest) {
     gm(req);
     const world = req.runtime.world?.snapshot().identity;

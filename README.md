@@ -33,7 +33,7 @@ Foundry-managed. Descriptive item qualities do not automatically create effects.
 
 ## Requirements
 
-**SheetDelver Core 0.22.3 or newer.** Optional native artwork packages are supported.
+**SheetDelver Core 0.24.0 or newer.** Optional native artwork packages are supported.
 
 See the [changelog](CHANGELOG.md) for release highlights.
 
@@ -43,3 +43,5 @@ This product is an independent product published under the Shadowdark RPG Third-
 
 Native system minimum: **4.0.0**. Newer versions are admitted subject to data
 validation; tested baselines are recorded in the module documentation.
+
+The unreleased system-contract update targets Core 0.24.0; see [adoption notes](docs/adr/0016-system-contract-adoption.md) for compatibility and publication order.

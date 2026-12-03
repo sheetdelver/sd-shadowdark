@@ -73,6 +73,27 @@ const originalResolve = shadowdarkAdapter.resolveDocumentFor;
 try {
     shadowdarkAdapter.getCollection = async () => [{ ...doc, uuid }];
     shadowdarkAdapter.resolveDocumentFor = async () => structuredClone(doc);
+    await check('community pack defaults resolve by exact origin in list and card', async () => {
+        // Installed community-content and community-tokens 1.3 native fixture.
+        const communityUuid = 'Compendium.shadowdark-community-content.monsters.Actor.0msUDn4LIUmUxM4T';
+        const community = { ...doc, img: 'modules/shadowdark-community-content/assets/tokens/default_monster.webp',
+            _stats: { compendiumSource: communityUuid } };
+        const r = runtime(); const calls: string[] = [];
+        r.documents.list = async () => ({ rows: [] });
+        r.artwork = { resolve: async (id: string) => { calls.push(id); return { status: 'resolved', src: portrait }; } };
+        shadowdarkAdapter.getCollection = async () => [{ ...community, uuid: communityUuid }];
+        shadowdarkAdapter.resolveDocumentFor = async () => structuredClone(community);
+        const list: any = await (await handleBestiaryList({ runtime: r } as any)).json();
+        assert.equal(list.entries[0].img, portrait);
+        assert.equal(list.entries[0].fallbackImg, community.img);
+        const card: any = await (await handleBestiaryCard({ runtime: r } as any,
+            { params: Promise.resolve({ route: ['bestiary', communityUuid] }) } as any)).json();
+        assert.equal(card.card.img, portrait); assert.deepEqual(calls, [communityUuid, communityUuid]);
+        assert.equal(monsterPortraitRef({ ...community, img: 'worlds/custom.webp' }, parseUuid(communityUuid)), null);
+        assert.equal(monsterPortraitRef(community, parseUuid(uuid)), null, 'community placeholder is scoped to its own pack');
+        shadowdarkAdapter.getCollection = async () => [{ ...doc, uuid }];
+        shadowdarkAdapter.resolveDocumentFor = async () => structuredClone(doc);
+    });
     await check('public list and card use shared SDK artwork with caller filtering', async () => {
         const r = runtime(); r.artwork = { resolve: async () => ({ status: 'resolved', src: portrait }) };
         const req = { runtime: r } as any;

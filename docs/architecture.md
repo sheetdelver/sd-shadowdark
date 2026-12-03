@@ -181,9 +181,9 @@ clear floating tools at active layer160 and lower to90 while suspended beneath
 the shared SDK roller/confirmation. Phone footer actions remain reachable while
 the host retains its shared dialog focus/lifecycle.
 
-`info.json` is the compatibility authority. Its Core floor is **>=0.22.3**;
-the CI checkout, reusable release workflow and `core_ref` select **v0.22.3**.
-Required contracts are module API `>=1.7.0 <2.0.0`, UI API
+`info.json` is the compatibility authority. Its Core floor is **>=0.24.0**;
+the CI checkout, reusable release workflow and `core_ref` select **v0.24.0**.
+Required contracts are module API `>=1.8.0 <2.0.0`, UI API
 `>=3.6.0 <4.0.0` and roll-engine API `>=1.0.0 <2.0.0`.
 The host's aggregate SDK version is informational and has no manifest field.
 `info.json` owns the module release version; SDK/API versions do not change
@@ -659,7 +659,7 @@ is outside the supported baseline.
 
 `info.json` declares the module version, API compatibility and world settings.
 CI checkout, the reusable release workflow and its `core_ref` all use the
-Core `v0.22.3` toolchain. CI also runs on `migration.json` and
+Core `v0.24.0` toolchain. CI also runs on `migration.json` and
 `migrations/**` changes. Release assets include the package archive, checksum,
 catalog manifest and release history. A module release tag identifies the
 matching manifest version. With the root `migration.json`, packaging compiles
@@ -867,7 +867,9 @@ only from the confirmed full-operation response. See [recovery](advancement-reco
 ### Optional native monster artwork
 
 `logic/community-artwork.ts` recognizes exact native NPC placeholder paths and
-canonical Actor origins. `server/community-artwork.ts` calls optional public
+canonical Actor origins, including the community-content default image only for
+`shadowdark-community-content.monsters`. Custom portraits are preserved.
+`server/community-artwork.ts` calls optional public
 `runtime.artwork.resolve`; it never fetches native manifests or maintains an art
 cache. The bestiary reads through the caller runtime and rechecks scope/access
 around optional resolution. Source/prepared Actor values are unchanged. Responses
@@ -1259,7 +1261,12 @@ source/result metadata, dependent-detail validation, description assembly and
 integer quantity totals. Value suggestions are editable module content, not native
 price rules. Native templates still supply their own prices, art and effects.
 
-`treasure/original-draw` is GM-only and accepts a known table/version. It uses the
+Treasure & Items admits native Gamemaster and Assistant roles from the verified
+request access context. The strict SDK `isGM` flag remains full-GM-only; the tool
+does not change that contract or Core’s service-account requirement. Source pack
+visibility, recipient ownership and caller-bound native writes remain enforced.
+
+`treasure/original-draw` accepts those same roles and a known table/version. It uses the
 public SDK roll service with chat disabled, checks the current context after the
 await, and resolves the module-owned row. It does not use Registry or pretend to
 be a compendium. Original metadata records selection/roll origin and edited text;
@@ -1446,3 +1453,13 @@ an asterisk and link their inline error through aria-describedby (ADR-0013).
 Current native minimum: **4.0.0**, with no upper admission bound. See
 [ADR-0014](adr/0014-native-version-compatibility.md). Shadowdark retains the published 4.0.6 definitions unchanged. A 4.1.2 milestone admits >=4.0.0 and adds required forward checks for >4.0.6 with new step IDs. Both effect-key checks and pack checks remain mandatory. The light-display setting retains its 4.0.6 minimum.
 Dated native verification does not claim parity with every future release.
+
+## Current system contract adoption
+
+[ADR-0016](adr/0016-system-contract-adoption.md) supersedes older compatibility/identity guidance:
+Core >=0.24.0, module API >=1.8.0, UI API >=3.6.0, roll API >=1.0.0.
+Core 0.24.0 is published; the module adoption remains unreleased and its version is unchanged.
+Native matching comes from info.json foundry.systems, not a directory or alias guess.
+Core owns provider availability, optional selections, exclusions and refresh.
+Existing caller reads and context invalidation consume that scope; no new cache,
+transport, settings owner or browser runtime is introduced.
