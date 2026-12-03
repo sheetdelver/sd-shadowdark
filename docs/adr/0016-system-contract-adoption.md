@@ -94,3 +94,13 @@ all browser/native checks or claim new gameplay coverage.
 Current architecture and agent guidance now agree with the manifest/workflow
 requirements instead of describing the former host floor. Historical evidence
 remains dated. No configuration, native document or running service was changed.
+
+### PR20 explicit typing correction
+
+Node22 CI caught unknown JSON response types in the new Assistant treasure test.
+The ordinary module contract check and executable source test had passed; the
+separate explicit test/UI/migration typing gate had not been rerun at that
+checkpoint. The fixture now asserts the response object shapes before accessing
+review/state fields, retaining its authorization and write-count assertions. The
+exact explicit typing command and treasure regression pass locally. Product code
+and permissions are unchanged; remote CI must pass before merge.

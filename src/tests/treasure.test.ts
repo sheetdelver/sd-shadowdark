@@ -95,8 +95,12 @@ const prep=await call(handleTreasurePrepare,{draft:manual,actorId:'recipient'});
 const body={draft:manual,actorId:'recipient',review:prep.plan.review,requestId:'delivery-test-0001'};
 assert.equal((await call(handleTreasureDeliver,{...body,review:'outdated-review'})).reviewChanged,true);assert.equal(writes,0);
 const assistantPreview=await (await handleTreasurePrepare(assistantReq({draft:{...manual,drawId:''},actorId:'recipient'}))).json();
+assert.ok(assistantPreview && typeof assistantPreview === 'object' && 'plan' in assistantPreview);
+assert.ok(assistantPreview.plan && typeof assistantPreview.plan === 'object' && 'review' in assistantPreview.plan);
 assert.ok(assistantPreview.plan.review,'Assistant can preview with caller-owned recipient');
 const assistantDelivery=await (await handleTreasureDeliver(assistantReq({...body,draft:{...manual,drawId:''},review:assistantPreview.plan.review}))).json();
+assert.ok(assistantDelivery && typeof assistantDelivery === 'object' && 'operation' in assistantDelivery);
+assert.ok(assistantDelivery.operation && typeof assistantDelivery.operation === 'object' && 'state' in assistantDelivery.operation);
 assert.equal(assistantDelivery.operation.state,'complete');assert.equal(writes,1);
 // Reset the isolated fixture so the existing full-GM workflow remains independent.
 actor.items=[];writes=0;library.length=0;libraryWrites=0;
